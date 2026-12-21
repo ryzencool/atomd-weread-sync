@@ -1,0 +1,104 @@
+{
+  "$schema": "./atomd/manifest.schema.json",
+  "id": "weread-sync",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "description": "%plugin.description%",
+  "author": "Ryzen",
+  "authorUrl": "https://github.com/ryzencool",
+  "repo": "ryzencool/atomd-weread-sync",
+  "icon": "icon.svg",
+  "api": 1,
+  "minApi": "1.75",
+  "activation": [
+    "onStartup"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "weread-sync.shelf",
+        "title": "%command.shelf%",
+        "icon": "book"
+      },
+      {
+        "id": "weread-sync.sync",
+        "title": "%command.sync%",
+        "icon": "refresh"
+      },
+      {
+        "id": "weread-sync.full",
+        "title": "%command.full%"
+      },
+      {
+        "id": "weread-sync.rewrite",
+        "title": "%command.rewrite%",
+        "when": "(menu == 'file' && fileExtension == 'md') || (menu != 'file' && documentExtension == 'md')"
+      }
+    ],
+    "menus": {
+      "file": [
+        {
+          "command": "weread-sync.rewrite",
+          "group": "weread"
+        }
+      ]
+    },
+    "settings": [
+      {
+        "key": "apiKey",
+        "type": "secret",
+        "title": "%setting.apiKey%",
+        "description": "%setting.apiKey.help%"
+      },
+      {
+        "key": "dir",
+        "type": "string",
+        "title": "%setting.dir%",
+        "description": "%setting.dir.help%",
+        "default": "微信读书",
+        "scope": "synced"
+      },
+      {
+        "key": "autoSync",
+        "type": "boolean",
+        "title": "%setting.autoSync%",
+        "description": "%setting.autoSync.help%",
+        "default": false,
+        "scope": "synced"
+      }
+    ],
+    "settingsView": {
+      "kind": "spec"
+    },
+    "views": [
+      {
+        "id": "shelf",
+        "title": "%view.shelf%",
+        "icon": "book",
+        "singleton": true,
+        "placement": "tab",
+        "kind": "app",
+        "entry": "panels/weread/bundle.js",
+        "source": "panels/WeRead.tsx"
+      }
+    ],
+    "ribbon": [
+      {
+        "id": "shelf",
+        "icon": "icons/ribbon.svg",
+        "title": "%view.shelf%",
+        "view": "shelf"
+      }
+    ]
+  },
+  "grants": {
+    "network": {
+      "hosts": [
+        "i.weread.qq.com",
+        "cdn.weread.qq.com",
+        "res.weread.qq.com",
+        "wfqqreader-1252317822.image.myqcloud.com"
+      ]
+    }
+  }
+}
