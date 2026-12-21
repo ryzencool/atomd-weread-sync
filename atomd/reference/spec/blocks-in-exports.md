@@ -2,7 +2,7 @@
 
 A note exported to PDF shows the code blocks a plugin draws (Code blocks,
 Blocks) as the plugin gives them, a chart's picture where its code would
-be (API 1.67). Before typesetting, atomd sends each plugin drawing some
+be. Before typesetting, atomd sends each plugin drawing some
 of the note's blocks one `atomd.export.block {seq, items, path, format:
 "pdf"}`; each item is `{key, kind: "code", language, source}` or `{key,
 kind: "math", tex, display}` (formulas, from a plugin that draws them).

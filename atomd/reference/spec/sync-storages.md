@@ -1,6 +1,6 @@
 # Sync storages
 
-`contributes.storages` (API 1.67) keeps a vault's synced data somewhere
+`contributes.storages` keeps a vault's synced data somewhere
 atomd doesn't reach by itself: OneDrive, Google Drive, a company's own
 service. Settings → Sync lists each storage after S3, WebDAV and iCloud
 Drive; the user picks it and a folder name, as for the others. Sign-in
@@ -19,7 +19,7 @@ so a storage holds no note a plugin could read. Each request is an event:
 ```js
 host.on("atomd.sync.request", async ({ seq, storage, op, key, prefix, data }) => {
   // op: "get" | "put" | "delete" | "size" | "list" | "folders"
-  await host.call("atomd.sync.reply", { seq, ... });
+  await host.call("atomd.sync.request", { seq, ... });
 });
 ```
 
@@ -48,6 +48,6 @@ host.on("atomd.sync.request", async ({ seq, storage, op, key, prefix, data }) =>
 - Requests start a plugin that waits to be used. They come to the plugin
   of the first window open; the command line's `atomd sync` has no plugins
   and can't use such a storage.
-- `atomd.sync.reply` is granted only by name: declare it in
+- `atomd.sync.request` is granted only by name: declare it in
   `capabilities.json`. The answer's `fetch`es need the `network`
   capability for the service's hosts.

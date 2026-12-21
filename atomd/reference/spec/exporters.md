@@ -2,7 +2,7 @@
 
 A plugin that declares `contributes.exporters` makes files of other kinds
 from notes: HTML, EPUB, a Word document, a page laid out for a mailing
-list (API 1.67).
+list.
 
 ```json
 "exporters": [{ "id": "html", "title": "HTML", "extension": "html", "mime": "text/html" }]
@@ -18,12 +18,12 @@ while the plugin is on:
    from the vault's root), starting the plugin if it waits to be used
    (`onExport:<id>`).
 3. The plugin reads the note (`atomd.vault.read`, declared as any read)
-   and answers `atomd.export.done {seq, data}` (the file, base64), `{seq,
+   and answers `atomd.export.run {seq, data}` (the file, base64), `{seq,
    from}` (a file of its own folder, copied as it is: the way for large
    files) or `{seq, error}` (said to the user).
 4. atomd writes it where the user said and says so. A file is 200 MB at
    most; an answer that doesn't come in 60 seconds, or a plugin that
    stops, fails the export.
 
-The manifest grants `atomd.export.done`; the file goes only where the user
+The manifest grants `atomd.export.run`; the file goes only where the user
 picked, the plugin never learns where.

@@ -86,6 +86,6 @@ function placed(kind: string, props: Record<string, unknown>): Record<string, un
     ...props,
     selected: () => selected(),
     changed: { on: "block", when: (data: { key?: string }) => data?.key === key },
-    save: (state: unknown) => host.call<null>("atomd.ui.setBlockState", { key, state }),
+    save: (state: unknown) => host.call<null>("atomd.block.setState", { key, state }),
   };
 }

@@ -1,7 +1,7 @@
 # Attachments added
 
 A plugin hears of the files the user adds to notes, after atomd added
-them (API 1.67): an image host uploads them, a compressor makes a smaller
+them: an image host uploads them, a compressor makes a smaller
 copy, a reader writes the text it finds in a picture under it. Declare
 which files under `contributes`:
 
@@ -13,10 +13,10 @@ which files under `contributes`:
   are saved and linked in the note as without plugins. Then each enabled
   plugin whose `attachments` lists one of their extensions (or lists
   none), and that may call `atomd.vault.read`, hears
-  `atomd.attachment.added {to, files, source}` with those files only (`to`
+  `atomd.vault.attached {to, files, source}` with those files only (`to`
   the file they were added to),
   vault paths from the root; a plugin waiting to be used starts
-  (`onAttachment`). Nothing waits for it: the user goes on writing.
+  (`vault.onAttached`). Nothing waits for it: the user goes on writing.
 - Files plugins add (`vault.attach`, `vault.create`) are not announced.
 - `atomd.vault.relink {path, from, to}` then changes where the note's links
   lead: every Markdown link, image, reference definition, wikilink and
@@ -32,13 +32,13 @@ which files under `contributes`:
   are left as they are: delete one no note needs with `vault.delete`.
 
 ```js
-import { onAttachment, relink } from "./atomd";
+import { vault } from "atomd";
 
-onAttachment(async ({ note, files }) => {
+vault.onAttached(async ({ note, files }) => {
   for (const f of files) {
     const { data } = await host.call("atomd.vault.read", { path: f.path, encoding: "base64" });
     const url = await upload(f.name, f.mime, data); // the plugin's own fetch
-    await relink(note, f.path, url);
+    await vault.relink(note, f.path, url);
     await host.call("atomd.vault.delete", { path: f.path });
   }
 });

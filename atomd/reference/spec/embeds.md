@@ -11,7 +11,7 @@ When the editor mounts a matching embed and resolves the file using its
 attachment rules, the plugin gets `atomd.embed.render`. `path` (the
 embedded file) and `in` (the file the embed sits in) are vault-relative paths with `/` separators. `subpath` is the text after
 `#`, or `null`. Post `atomd.ui.block {key, spec}` with up to 500 elements
-as for code blocks. Controls send `atomd.view.event {view: "block", key,
+as for code blocks. Controls send `atomd.view.action {view: "block", key,
 id, action, value}`. The manifest grants `atomd.ui.block` and the embed
 render event. Declare `atomd.vault.read` if the renderer reads the file.
 

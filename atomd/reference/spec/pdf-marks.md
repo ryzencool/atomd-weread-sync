@@ -5,9 +5,9 @@ on them) are kept in a Markdown file beside it, `book.pdf.annotations.md`
 (one list item each). A plugin may read and write that file as any, but
 `atomd.pdf.*` read and write it as atomd does, so no plugin parses its
 lines and each write changes only the lines of the mark it is about
-(API 1.77):
+:
 
-- `atomd.pdf.marks {path}` answers `{path, hash, marks}`, each mark `{id,
+- `atomd.pdf.readMarks {path}` answers `{path, hash, marks}`, each mark `{id,
   page, place, kind, color, text, region, comment, link}`: `place`
   `words`, `region` or `ink`; `kind` `highlight` or `underline`; `color`
   `""` (yellow), `"1"`…`"6"` (red, orange, yellow, green, cyan, purple)
@@ -17,8 +17,8 @@ lines and each write changes only the lines of the mark it is about
   (`book.pdf#page=3&ann=<id>`).
 - `atomd.pdf.addMark` marks words (`text`: found on the page, spaces and
   line ends aside; refused when they aren't there) or a region; `kind`,
-  `color` and `comment` as above. `atomd.pdf.editMark` changes what it is
-  given; `atomd.pdf.removeMark` removes a mark and its comment.
+  `color` and `comment` as above. `atomd.pdf.updateMark` changes what it is
+  given; `atomd.pdf.deleteMark` removes a mark and its comment.
 - Writes take `ifHash` (the `hash` read) and are refused when the file
   changed since. An open PDF shows them at once.
 

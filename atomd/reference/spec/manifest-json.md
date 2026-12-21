@@ -7,8 +7,7 @@
   "version": "0.4.0",
   "description": "Chat with the open note.",
   "author": "atomd",
-  "api": 1,
-  "minApi": "1.26",
+  "api": 2,
   "minAtomdVersion": "1.0.0",
   "platforms": ["desktop"],
   "icon": "icon.png",
@@ -41,8 +40,8 @@
   truth. It is the folder's name, and the NSH app id is
   `dev.atomd.plugin.<id>`.
 - `version`: the package's `app.version`.
-- The optional `minApi` sets the minimum plugin API level, such as `"1.26"`.
-  The form `"1.26.0"` is also accepted. The major must be `1`. atomd
+- The optional `minApi` sets the minimum plugin API level, such as `"2.1"`.
+  The form `"2.1.0"` is also accepted. The major must be `2`. atomd
   refuses to install, update or load a plugin that needs a higher API level.
 - The optional `minAtomdVersion` sets the minimum atomd app release.
   atomd checks it against the running app's version and checks `minApi`

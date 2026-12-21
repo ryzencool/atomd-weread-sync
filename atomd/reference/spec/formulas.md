@@ -28,7 +28,7 @@ by key, so a formula shown again isn't asked for again. The SDK's
 `math(fn)` (`atomd/ui`) answers with what `fn` returns:
 
 ```ts
-import { math } from "./atomd/ui";
+import { math } from "atomd";
 
 math(async ({ tex, display }) => {
   const svg = await compile(tex, display);       // the plugin's own compiler

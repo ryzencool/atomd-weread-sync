@@ -2,7 +2,7 @@
 
 A UI spec's `Image` (in a view, a code block, an embed, a dialog) and a
 formula's picture (below, Formulas) take a picture the plugin made as a
-`data:` URI (API 1.67), shown at once at the size its bytes say:
+`data:` URI, shown at once at the size its bytes say:
 
 - `data:image/png;base64,…`, and JPEG, GIF and WebP the same way, at
   most 2 MB of picture;

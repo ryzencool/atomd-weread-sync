@@ -1,7 +1,7 @@
 # Large data
 
 A plugin's JS heap is 64 MB. What is bigger stays native and JS gets only
-what it shows (API 1.38):
+what it shows:
 
 - `atomd.data.download` streams a file to its own folder (`${dataDir}`,
   also what `fs` reaches), checked against `sha256` when given.
@@ -36,7 +36,7 @@ A dialog waits for the user, so call `data.pick` with `{timeout: 0}`
   `INSERT INTO words SELECT key, value FROM json_each(readfile('dict/a.json'))`.
   A database reaches no other file: no `ATTACH`, no `VACUUM INTO`, no
   loadable extensions, 1 GB at most.
-- `scope: "vault"` (API 1.76) gives each vault databases of its own,
+- `scope: "vault"` gives each vault databases of its own,
   `<dataDir>/vaults/<vault key>/<db>.sqlite`: what a plugin keeps about a
   vault's files (an index, vectors) stays with that vault when the user
   has several. They are this device's and never sync, unlike
@@ -46,7 +46,7 @@ A dialog waits for the user, so call `data.pick` with `{timeout: 0}`
 
 #### Vectors
 
-The databases have sqlite-vec v0.1.9 built in (API 1.76; its
+The databases have sqlite-vec v0.1.9 built in (its
 [documentation](https://alexgarcia.xyz/sqlite-vec/)): the `vec0` table,
 whose `MATCH` finds the nearest vectors, and the `vec_*` functions
 (`vec_distance_cosine`, `vec_distance_l2`, `vec_f32`, `vec_int8`,

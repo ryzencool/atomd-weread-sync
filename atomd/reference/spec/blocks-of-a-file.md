@@ -1,12 +1,12 @@
 # Blocks of a file
 
-`vault.blocks` gives a Markdown file split as atomd splits it (docs/blocks.md),
+`vault.readBlocks` gives a Markdown file split as atomd splits it (docs/blocks.md),
 so a plugin doesn't parse Markdown itself:
 
 ```ts
 let cursor = null;
 do {
-  const page = await host.call("atomd.vault.blocks", { path: "Ideas.md", cursor });
+  const page = await host.call("atomd.vault.readBlocks", { path: "Ideas.md", cursor });
   for (const block of page.blocks) { /* block.kind, block.headings, block.text, block.hash */ }
   cursor = page.next;
 } while (cursor);
@@ -37,4 +37,4 @@ do {
 - Only Markdown files (`.md`, `.markdown`) have blocks; any other file is
   refused. A file over 8 MB is refused too: read it with `vault.read`.
 - A plugin that may call `vault.read` may call it, and so may one that
-  declares `atomd.vault.blocks`.
+  declares `atomd.vault.readBlocks`.

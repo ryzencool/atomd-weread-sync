@@ -6,6 +6,29 @@
   "entry": "App.tsx",
   "theme": "atomd/theme.json",
   "capabilities": {
+    "host": [
+      "atomd.app.openUrl",
+      "atomd.editor.read",
+      "atomd.panel.post",
+      "atomd.settings.get",
+      "atomd.statusBar.set",
+      "atomd.storage.batch",
+      "atomd.storage.get",
+      "atomd.storage.list",
+      "atomd.storage.set",
+      "atomd.toast.show",
+      "atomd.vault.create",
+      "atomd.vault.queryFiles",
+      "atomd.vault.read",
+      "atomd.vault.readMetadata",
+      "atomd.vault.setFrontmatter",
+      "atomd.vault.stat",
+      "atomd.vault.write",
+      "atomd.view.open",
+      "atomd.view.render",
+      "atomd.view.setState",
+      "atomd.workspace.openFile"
+    ],
     "network": {
       "hosts": [
         "i.weread.qq.com",
@@ -13,30 +36,7 @@
         "res.weread.qq.com",
         "wfqqreader-1252317822.image.myqcloud.com"
       ]
-    },
-    "host": [
-      "atomd.app.openUrl",
-      "atomd.editor.read",
-      "atomd.panel.post",
-      "atomd.settings.get",
-      "atomd.storage.batch",
-      "atomd.storage.get",
-      "atomd.storage.list",
-      "atomd.storage.set",
-      "atomd.ui.notify",
-      "atomd.ui.render",
-      "atomd.ui.status",
-      "atomd.vault.create",
-      "atomd.vault.files",
-      "atomd.vault.metadata",
-      "atomd.vault.read",
-      "atomd.vault.setFrontmatter",
-      "atomd.vault.stat",
-      "atomd.vault.write",
-      "atomd.view.setState",
-      "atomd.workspace.open",
-      "atomd.workspace.openView"
-    ]
+    }
   },
   "resolve": {
     "alias": {

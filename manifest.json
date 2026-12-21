@@ -8,8 +8,7 @@
   "authorUrl": "https://github.com/ryzencool",
   "repo": "ryzencool/atomd-weread-sync",
   "icon": "icon.svg",
-  "api": 1,
-  "minApi": "1.75",
+  "api": 2,
   "activation": [
     "onStartup"
   ],

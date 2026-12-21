@@ -2,7 +2,7 @@
 // open, the book open, and how the shelf was left on this device. The
 // plugin (App.tsx) fetches from WeRead; the panel asks it.
 import { platform, signal } from "nsh";
-import { connect, keepState, onPluginMessage, panelParams, t } from "atomd";
+import { connect, t, view, panel } from "atomd";
 import type { Prefs } from "../App";
 import type { Entry } from "../src/shelf";
 import { ago, duration } from "../src/shelf";
@@ -15,7 +15,7 @@ export const PAGES: Page[] = ["today", "shelf", "stats", "wall"];
 export type ShelfData = { entries: Entry[] | null; at: number; busy: boolean; error: string | null };
 
 type Kept = { page?: Page; book?: string };
-const kept = (panelParams.state ?? {}) as Kept;
+const kept = (panel.params.state ?? {}) as Kept;
 
 export const page = signal<Page>(PAGES.includes(kept.page as Page) ? kept.page! : "shelf");
 export const book = signal<string | null>(kept.book ?? null);
@@ -24,7 +24,7 @@ export const syncing = signal(false);
 export const DEFAULT_PREFS: Prefs = { mode: "cover", status: "all", order: "read", folder: "" };
 export const prefs = signal<Prefs>(DEFAULT_PREFS);
 
-const keep = () => keepState(book() ? { page: page(), book: book() } : { page: page() });
+const keep = () => view.setState(book() ? { page: page(), book: book() } : { page: page() });
 
 export function turn(p: Page) {
   page.set(p);
@@ -61,7 +61,7 @@ export async function syncNow(only?: string) {
 }
 
 export function start() {
-  onPluginMessage((m) => {
+  panel.onPluginMessage((m) => {
     if (m && typeof m === "object" && (m as { $changed?: boolean }).$changed) void loadShelf();
   });
   void loadShelf();
