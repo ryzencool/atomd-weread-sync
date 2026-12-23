@@ -1,7 +1,7 @@
 {
   "name": "weread-sync",
   "id": "dev.atomd.plugin.weread-sync",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "build": 1,
   "entry": "App.tsx",
   "theme": "atomd/theme.json",

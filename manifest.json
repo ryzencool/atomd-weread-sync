@@ -2,7 +2,7 @@
   "$schema": "./atomd/manifest.schema.json",
   "id": "weread-sync",
   "name": "%plugin.name%",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "%plugin.description%",
   "author": "Ryzen",
   "authorUrl": "https://github.com/ryzencool",
